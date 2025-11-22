@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>أنتيكو</title>
+    <!-- تضمين خطوط Google: Cairo الأنيق والعصري --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- تضمين Font Awesome للأيقونات --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        body {
+            font-family: "Cairo", sans-serif; /* استخدام خط Cairo لجميع النصوص */
+            margin: 0;
+            padding: 0;
+            background-color: #e7f0e3; /* الخلفية الفاتحة */
+            color: #333333; /* لون نص أساسي داكن */
+        }
+
+        header {
+            padding: 15px 40px; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #5A7A53; /* لون أخضر زيتوني داكن للهيدر */
+            color: #ffffff; /* لون النص في الهيدر أبيض */
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        header .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        /* تنسيق الشعار النصي الجديد */
+        header .logo-container h1 {
+            font-size: 30px; 
+            margin: 0;
+            font-weight: 900;
+            color: #ffffff;
+        }
+        
+        /* إزالة تنسيقات الصور التي تم حذفها */
+        header .logo-container img, .hero .main-logo {
+            display: none;
+        }
+
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            font-size: 18px; 
+            color: #ffffff;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #d1e2c4; /* لون فاتح عند التحويم */
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 20px; 
+            background-color: #e7f0e3; 
+            color: #333333;
+        }
+
+        /* إزالة تنسيق الشعار الرئيسي لعدم وجوده */
+        /*
+        .hero .main-logo {
+            width: 250px; 
+            margin-bottom: 20px;
+        }
+        */
+
+        .hero h2 {
+            font-size: 55px;
+            margin-bottom: 15px;
+            font-weight: 900;
+            color: #333333;
+            margin-top: 50px; /* لتعويض مساحة الشعار المحذوفة */
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            line-height: 1.6;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap; 
+            justify-content: center;
+            gap: 30px;
+            padding: 40px 20px;
+        }
+
+        .feature-card {
+            background-color: #5A7A53; 
+            border-radius: 18px;
+            padding: 25px;
+            width: 280px; 
+            text-align: right; 
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            color: #ffffff; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .icon-box {
+            display: flex;
+            justify-content: flex-end; 
+            align-items: center;
+            font-size: 48px; 
+            margin-bottom: 15px;
+        }
+        
+        .icon-box i {
+            font-size: 48px; 
+            color: #d1e2c4; /* لون فاتح ومميز للأيقونات */
+        }
+
+        .feature-card h3 {
+            font-size: 28px; 
+            margin-bottom: 8px;
+            font-weight: 900;
+            line-height: 1.3;
+        }
+
+        .feature-card p {
+            font-size: 16px; 
+            margin: 0;
+            color: #d1e2c4; 
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 50px;
+            background-color: #5A7A53; 
+            color: #ffffff; 
+            font-size: 16px;
+        }
+
+        /* تنسيقات إضافية للصفحات المخفية/الظاهرة */
+        .page-content {
+            display: none;
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #f8fcf7; 
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-top: 30px;
+        }
+        .page-content.active {
+            display: block;
+        }
+        
+        .page-content h2 {
+            font-family: "Cairo", sans-serif;
+            font-weight: 900;
+            font-size: 45px;
+            color: #5A7A53; 
+            border-bottom: 3px solid #6f8763; 
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        /* تنسيقات صفحة من نحن */
+        .about-section p, .about-section ul {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #444444;
+            margin-bottom: 20px;
+        }
+        .about-section h3 {
+            font-family: "Cairo", sans-serif;
+            font-weight: 700;
+            font-size: 30px;
+            color: #6f8763; 
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        .about-section ul {
+            list-style: disc;
+            padding-right: 30px;
+        }
+
+        /* تنسيقات صفحة المنيو */
+        .menu-category-title {
+            font-family: "Cairo", sans-serif;
+            font-weight: 900;
+            font-size: 38px;
+            color: #6f8763; 
+            border-bottom: 2px solid #a8c29e;
+            padding-bottom: 10px;
+            margin-top: 50px;
+            margin-bottom: 30px;
+            text-align: right;
+        }
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            background-color: #ffffff;
+            padding: 20px 25px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+        }
+        .menu-item:hover {
+            transform: translateY(-3px);
+        }
+        .menu-item .details {
+            text-align: right;
+            flex-grow: 1;
+        }
+        .menu-item .details h4 {
+            font-family: "Cairo", sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            color: #333333;
+            margin: 0;
+            line-height: 1.4;
+        }
+        .menu-item .details p {
+            font-size: 16px;
+            color: #666666;
+            margin: 5px 0 0 0;
+            line-height: 1.5;
+        }
+        .menu-item .price {
+            font-family: "Cairo", sans-serif;
+            font-weight: 900;
+            font-size: 25px;
+            color: #5A7A53; 
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        /* تنسيقات صفحة التواصل */
+        .contact-card {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        .contact-card h3 {
+            font-family: "Cairo", sans-serif;
+            font-weight: 700;
+            font-size: 28px;
+            color: #6f8763;
+            margin-bottom: 25px;
+        }
+        .social-link {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: #f0f7ed; 
+            border-radius: 10px;
+            text-decoration: none;
+            color: #333333;
+            font-family: "Cairo", sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 15px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .social-link i {
+            font-size: 28px;
+            margin-left: 15px;
+            color: #5A7A53; 
+        }
+        .social-link:hover {
+            background-color: #5A7A53;
+            color: #ffffff;
+        }
+        .social-link:hover i {
+            color: #ffffff;
+        }
+        .map-container {
+            height: 350px;
+            background-color: #e0e8d9;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666666;
+            font-size: 18px;
+        }
+
+        /* تصميم للهواتف */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+            header .logo-container h1 {
+                font-size: 24px;
+            }
+            nav {
+                display: none; /* إخفاء قائمة التنقل على الهواتف */
+            }
+            .hero h2 {
+                font-size: 40px;
+            }
+            .hero p {
+                font-size: 18px;
+            }
+            .features {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            .feature-card {
+                width: 90%;
+                max-width: 350px;
+                padding: 20px;
+            }
+            .feature-card h3 {
+                font-size: 24px;
+            }
+            .icon-box i {
+                font-size: 40px;
+            }
+            .page-content {
+                padding: 20px 15px;
+            }
+            .page-content h2 {
+                font-size: 35px;
+            }
+            .about-section p, .about-section ul {
+                font-size: 16px;
+            }
+            .about-section h3 {
+                font-size: 24px;
+            }
+            .menu-category-title {
+                font-size: 30px;
+            }
+            .menu-item .details h4 {
+                font-size: 18px;
+            }
+            .menu-item .details p {
+                font-size: 14px;
+            }
+            .menu-item .price {
+                font-size: 20px;
+            }
+            .social-link {
+                font-size: 16px;
+            }
+            .social-link i {
+                font-size: 24px;
+            }
+
+            /* قائمة الهواتف المنبثقة */
+            #mobile-menu {
+                background-color: #e7f0e3; 
+                position: absolute;
+                top: 70px; 
+                left: 0;
+                width: 100%;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+                z-index: 10;
+                padding: 15px 0;
+            }
+            #mobile-menu a {
+                display: block;
+                text-align: center;
+                padding: 12px 0;
+                color: #333333;
+                font-size: 18px;
+                font-weight: 700;
+                text-decoration: none;
+                transition: background-color 0.2s ease;
+            }
+            #mobile-menu a:hover {
+                background-color: #d1e2c4;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- شريط التنقل (Navbar) --><header>
+    <div class="logo-container">
+        <!-- الشعار النصي بدلاً من الشعار الرسومي المحذوف -->
+        <h1>أنتيكو</h1> 
+    </div>
+    
+    <nav class="desktop-nav">
+        <a href="#home" onclick="showPage('home')">الرئيسية</a>
+        <a href="#about" onclick="showPage('about')">من نحن</a>
+        <a href="#menu" onclick="showPage('menu')">المنيو</a>
+        <a href="#contact" onclick="showPage('contact')">التواصل</a>
+    </nav>
+    
+    <!-- زر قائمة (للهواتف) -->
+    <button id="mobile-menu-toggle" class="mobile-menu-button">
+        <i class="fas fa-bars"></i>
+    </button>
+</header>
+
+<!-- قائمة الهواتف المنبثقة (مخفية بشكل افتراضي) --><div id="mobile-menu" style="display: none;">
+    <a href="#home" onclick="showPage('home'); hideMobileMenu();">الرئيسية</a>
+    <a href="#about" onclick="showPage('about'); hideMobileMenu();">من نحن</a>
+    <a href="#menu" onclick="showPage('menu'); hideMobileMenu();">المنيو</a>
+    <a href="#contact" onclick="showPage('contact'); hideMobileMenu();">التواصل</a>
+</div>
+
+
+<main>
+
+    <!-- ************************************ --><!-- 1. الصفحة الرئيسية (Home) --><!-- ************************************ --><section id="home-page" class="page-content active">
+        <div class="hero">
+            <!-- الشعار النصي بدلاً من الشعار الرسومي المحذوف -->
+            <h2>أنتيكو</h2>
+            <p>
+                في "أنتيكو"، كل فنجان قهوة هو رحلة إلى عبق الماضي وأناقة الحاضر. هنا، يلتقي الدفء بالتفاصيل، لتصنع لك تجربة لا تُنسى.
+            </p>
+
+            <div class="features">
+                <div class="feature-card" onclick="showPage('menu')">
+                    <div class="icon-box"><i class="fas fa-mug-hot"></i></div>
+                    <h3>المنيو</h3>
+                    <p>اكتشف مشروباتنا وحلوياتنا المميزة.</p>
+                </div>
+                
+                <div class="feature-card" onclick="showPage('about')">
+                    <div class="icon-box"><i class="fas fa-info-circle"></i></div>
+                    <h3>من نحن</h3>
+                    <p>تعرف على قصتنا ورؤيتنا لمقهى أنتيكو.</p>
+                </div>
+                
+                <div class="feature-card" onclick="showPage('contact')">
+                    <div class="icon-box"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3>الموقع والتواصل</h3>
+                    <p>تفضل بزيارتنا وتواصل معنا عبر منصاتنا.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ************************************ --><!-- 2. صفحة من نحن (About Us) --><!-- ************************************ --><section id="about-page" class="page-content about-section">
+        <h2>من نحن</h2>
+        <p>
+            <strong>أنتيكو</strong> هو مقهى صمم ليجمع بين عبق الماضي وسحر الطابع القديم مع جودة القهوة الحديثة. حرصنا منذ البداية على تقديم تجربة مختلفة للزائر، تجربة تمتزج فيها الألوان الدافئة، واللمسات الخشبية العتيقة، مع مشروبات محضّرة بعناية وبأفضل المكونات.
+        </p>
+        <p>
+            رؤيتنا هي خلق مساحة يشعر فيها كل ضيف بالراحة والانتماء، مكان يشبه المنزل بطابعه الهادئ وتفاصيله الأصيلة. نحن نهتم بأن تكون كل زيارة تجربة جديدة: مذاق أجمل، ضيافة أرقى، وذكريات ألطف.
+        </p>
+        
+        <h3>رسالتنا</h3>
+        <p>
+            تقديم قهوة عالية الجودة وحلويات مميزة بروح عتيقة وأجواء تبعث على الهدوء والمتعة.
+        </p>
+
+        <h3>قيمنا</h3>
+        <ul>
+            <li>الجودة في كل كأس وكل طبق</li>
+            <li>الضيافة الأصيلة والابتسامة الصادقة</li>
+            <li>الاهتمام بالتفاصيل والطابع التراثي</li>
+            <li>تجربة متجددة ومريحة للزوار</li>
+        </ul>
+    </section>
+
+    <!-- ************************************ --><!-- 3. صفحة المنيو (Menu) --><!-- ************************************ --><section id="menu-page" class="page-content">
+        <h2>قائمة المشروبات والحلويات</h2>
+        <p style="text-align: center; font-size: 18px; color: #555; margin-bottom: 40px;">
+            استمتع بتشكيلتنا المختارة بعناية من القهوة والحلويات، محضرة لترضي جميع الأذواق.
+        </p>
+        
+        <!-- القهوة الساخنة --><h3 class="menu-category-title">القهوة الساخنة <i class="fas fa-fire"></i></h3>
+        <div class="menu-items">
+            <div class="menu-item">
+                <div class="details">
+                    <h4>إسبريسو أنتيكو</h4>
+                    <p>جرعة مركزة من مزيج البن الخاص بنا، مع قوام كريمي غني.</p>
+                </div>
+                <span class="price">12 ر.س</span>
+            </div>
+            <div class="menu-item">
+                <div class="details">
+                    <h4>لاتيه الطابع القديم</h4>
+                    <p>قهوة اللاتيه الكلاسيكية مع حليب مبخر ببراعة ورسومات فنية.</p>
+                </div>
+                <span class="price">18 ر.س</span>
+            </div>
+            <div class="menu-item">
+                <div class="details">
+                    <h4>كابتشينو الفانيلا</h4>
+                    <p>مزيج من الإسبريسو والحليب والرغوة المخملية بنكهة الفانيلا الدافئة.</p>
+                </div>
+                <span class="price">20 ر.س</span>
+            </div>
+        </div>
+
+        <!-- القهوة الباردة --><h3 class="menu-category-title">المشروبات الباردة <i class="fas fa-snowflake"></i></h3>
+        <div class="menu-items">
+            <div class="menu-item">
+                <div class="details">
+                    <h4>أنتيكو سبانيش لاتيه</h4>
+                    <p>خلطتنا الخاصة من القهوة الباردة مع الحليب المكثف المحلى.</p>
+                </div>
+                <span class="price">24 ر.س</span>
+            </div>
+            <div class="menu-item">
+                <div class="details">
+                    <h4>كولد برو كلاسيك</h4>
+                    <p>تحضير بطيء لمدة 16 ساعة لاستخلاص نكهة قهوة ناعمة وقوية.</p>
+                </div>
+                <span class="price">22 ر.س</span>
+            </div>
+        </div>
+
+        <!-- الحلويات --><h3 class="menu-category-title">الحلويات والوجبات الخفيفة <i class="fas fa-cookie-bite"></i></h3>
+        <div class="menu-items">
+            <div class="menu-item">
+                <div class="details">
+                    <h4>كيكة العسل التراثية</h4>
+                    <p>طبقات غنية من الكيك الرطب بكريمة العسل المميزة.</p>
+                </div>
+                <span class="price">28 ر.س</span>
+            </div>
+            <div class="menu-item">
+                <div class="details">
+                    <h4>ساندويتش الديك الرومي</h4>
+                    <p>وجبة خفيفة ومثالية مع الجبن السويسري وخبز الباجيت الطازج.</p>
+                </div>
+                <span class="price">35 ر.س</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ************************************ --><!-- 4. صفحة التواصل (Social & Location) --><!-- ************************************ --><section id="contact-page" class="page-content">
+        <h2>تواصل معنا وموقع المقهى</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+            <!-- وسائل التواصل --><div class="contact-card">
+                <h3><i class="fas fa-hashtag"></i> حساباتنا</h3>
+                <a href="https://www.instagram.com/antico_coffee/" target="_blank" rel="noopener noreferrer" class="social-link">
+                    <i class="fab fa-instagram"></i> Instagram / انستغرام
+                </a>
+                <a href="https://www.tiktok.com/@antico_coffee" target="_blank" rel="noopener noreferrer" class="social-link">
+                    <i class="fab fa-tiktok"></i> TikTok / تيك توك
+                </a>
+            </div>
+
+            <!-- الموقع على الخريطة --><div class="contact-card">
+                <h3><i class="fas fa-map-marker-alt"></i> موقع المقهى</h3>
+                <p style="font-size: 16px; color: #555; margin-bottom: 20px;">
+                    تفضل بزيارتنا! نحن في انتظارك على خرائط جوجل.
+                </p>
+                <a href="https://maps.app.goo.gl/ybSFkRQLxt152x3ZA" target="_blank" rel="noopener noreferrer" class="social-link">
+                    <i class="fas fa-location-arrow"></i> عرض الموقع على Google Maps
+                </a>
+                
+                <div class="map-container">
+                    [مكان لعرض الخريطة التفاعلية هنا]
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    جميع الحقوق محفوظة لمقهى أنتيكو &copy; 2025
+</footer>
+
+<script>
+    // إخفاء الـ Navbar على الهواتف
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuToggle.addEventListener('click', () => {
+        if (mobileMenu.style.display === 'none') {
+            mobileMenu.style.display = 'block';
+        } else {
+            mobileMenu.style.display = 'none';
+        }
+    });
+
+    function hideMobileMenu() {
+        mobileMenu.style.display = 'none';
+    }
+
+    // دالة لعرض صفحة معينة وإخفاء الباقي
+    function showPage(pageId) {
+        const allPages = document.querySelectorAll('.page-content');
+        allPages.forEach(page => {
+            page.style.display = 'none';
+        });
+        const activePage = document.getElementById(pageId + '-page');
+        if (activePage) {
+            activePage.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' }); // التمرير للأعلى
+        }
+    }
+
+    // إظهار الصفحة الرئيسية عند تحميل الصفحة لأول مرة
+    document.addEventListener('DOMContentLoaded', () => {
+        // فحص الـ hash في الرابط (مثل #menu) لعرض الصفحة الصحيحة عند التحميل
+        const hash = window.location.hash.substring(1);
+        if (hash && document.getElementById(hash + '-page')) {
+            showPage(hash);
+        } else {
+            showPage('home'); // افتراضيًا، عرض الصفحة الرئيسية
+        }
+
+        // إخفاء الـ desktop nav على الجوال وإظهار زر الـ toggle
+        const desktopNav = document.querySelector('header .desktop-nav');
+        const mobileToggleButton = document.getElementById('mobile-menu-toggle');
+        
+        if (window.innerWidth <= 768) {
+            desktopNav.style.display = 'none';
+            mobileToggleButton.style.display = 'block';
+        } else {
+            desktopNav.style.display = 'flex';
+            mobileToggleButton.style.display = 'none';
+        }
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth <= 768) {
+                desktopNav.style.display = 'none';
+                mobileToggleButton.style.display = 'block';
+            } else {
+                desktopNav.style.display = 'flex';
+                mobileToggleButton.style.display = 'none';
+                mobileMenu.style.display = 'none'; // إخفاء قائمة الجوال عند التغيير لسطح المكتب
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
